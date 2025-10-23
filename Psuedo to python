@@ -1,0 +1,78 @@
+#Convert user input into all caps, make sure no number
+userInput = input("Please enter a string:\n")
+
+while userInput.isdigit():
+    print("You typed a number! Phrase should be all letters. Try again.")
+    userInput = input("Please enter a string:\n")
+
+print(userInput.upper())
+
+#Ask user for 2 numbers, add them together, print the result
+numOne = input("Please enter a number:\n")
+while not numOne.isdigit():
+    print("Thats not a number...try again.")
+    numOne = input("Please enter a number:\n")
+numOne = int(numOne)
+numTwo = input("Please enter another number:\n")
+while not numTwo.isdigit():
+    print("Thats not a number...try again.")
+    numTwo = input("Please enter a number:\n")
+numTwo = int(numTwo)
+total = numOne + numTwo
+print("Your total is: ", total)
+
+#3
+confirm = 'Y'
+sum = 0
+
+while confirm != 'N':
+    num = input("Please enter a number to add:\n")
+    while not num.isdigit():
+        print("That is not a number, please try again.")
+        num = input("Please enter a number to add:\n")
+    num = int(num)
+    sum = sum + num
+    confirm = input("Do you want to continue?(y/n)\n").upper()
+    while confirm != 'Y' and confirm != 'N':
+        print("Error, try again")
+        confirm = input("Do you want to continue?(y/n)\n").upper()
+print("The sum of all numbers is: ", sum)
+
+#4
+#Have the user define the maximum whole number, print out a number between that and 0, 
+# ask user if they want to go again
+
+import random
+confirm = 'Y'
+
+while confirm != 'N':
+    maxNum = input("Please enter the maximum number:\n")
+    while not maxNum.isdigit():
+        print("That is not a number, please try again.")
+        maxNum = input("Please enter the maximum number:\n")
+    maxNum = int(maxNum)
+    
+    print(random.randint(0,maxNum))
+    
+    confirm = input("Do you want to continue?(y/n)\n").upper()
+    while confirm != 'Y' and confirm != 'N':
+        print("Error, try again")
+        confirm = input("Do you want to continue?(y/n)\n").upper()
+
+#Get a random number, if even print right, if odd print left. 
+# Do this 10 times then print how many left and right
+import random
+totalRight = 0
+totalLeft = 0
+
+for x in range(10):
+    num = random.randint(1,100)
+    if (num % 2 == 1):
+        totalRight = totalRight + 1
+        print("Right!")
+    else:
+        totalLeft = totalLeft + 1
+        print("Left!")
+
+print("Total number of rights were:\n", totalRight)
+print("Total number of lefts were:\n", totalLeft)
